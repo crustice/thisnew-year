@@ -48,14 +48,12 @@ let typingRunId = 0;
 
 // ===== ISI SURAT SCENE 3 =====
 const FINAL_LETTER_CONTENT = {
-  salutation: "Happy New Year, My Favorite Person!",
+  salutation: "Fahri Mahesa",
   para1:
-    "Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.",
-  para2:
-    "Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.",
-  para3:
-    "Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.",
-  signature: "Always yours",
+    "feeling so lucky to have u in my life sayang, makasih karna udah bertahan, memilih, dan ngertiin aku. maaf ya kalau aku belum bisa sesempurna itu buat kamu. aku cuma mau kamu tetep disini selamanya, tetep sama aku karna kehadiran kamu bener-bener ngubah banyak hal buat aku. please remember that u always have me ya sayang! i hope u know that u’re the BEST BOYFRIEND EVER for me. aku sayang bangeet sama kamu, more than words can explain. i love u more than anything, Fahri 🤍",
+  para2: "",
+  para3: "",
+  signature: "Zara",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
@@ -507,13 +505,17 @@ async function startFinalLetterTyping() {
   if (!ok2) return;
   await new Promise((r) => setTimeout(r, 320));
 
-  const ok3 = await typeText(s3Para2, FINAL_LETTER_CONTENT.para2, 30, currentRun);
-  if (!ok3) return;
-  await new Promise((r) => setTimeout(r, 320));
+  if (FINAL_LETTER_CONTENT.para2) {
+    const ok3 = await typeText(s3Para2, FINAL_LETTER_CONTENT.para2, 30, currentRun);
+    if (!ok3) return;
+    await new Promise((r) => setTimeout(r, 320));
+  }
 
-  const ok4 = await typeText(s3Para3, FINAL_LETTER_CONTENT.para3, 30, currentRun);
-  if (!ok4) return;
-  await new Promise((r) => setTimeout(r, 360));
+  if (FINAL_LETTER_CONTENT.para3) {
+    const ok4 = await typeText(s3Para3, FINAL_LETTER_CONTENT.para3, 30, currentRun);
+    if (!ok4) return;
+    await new Promise((r) => setTimeout(r, 360));
+  }
 
   s3SignatureWrap.classList.add("show");
   const ok5 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
